@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Snake 2077</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        <div id="crt-overlay"></div>
+        <div id="scanlines"></div>
+        
+        <div id="ui-layer">
+            <div id="score-display">SCORE: <span id="score">0</span></div>
+            <div id="high-score-display">HIGH: <span id="high-score">0</span></div>
+            
+            <div id="start-screen" class="screen active">
+                <h1 class="neon-text flicker">NEON SNAKE 2077</h1>
+                <p class="blink">PRESS ANY KEY TO START</p>
+                <div class="controls-hint">ARROWS / WASD to Move</div>
+            </div>
+
+            <div id="game-over-screen" class="screen">
+                <h1 class="glitch-text" data-text="SYSTEM FAILURE">SYSTEM FAILURE</h1>
+                <p>FINAL SCORE: <span id="final-score">0</span></p>
+                <button id="retry-btn" class="neon-btn">REBOOT SYSTEM</button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
