@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int            @id @default(autoincrement())
+  username      String         @unique
+  email         String         @unique
+  password_hash String
+  role          String         @default("PATRON") // "PATRON" or "ADMIN"
+  created_at    DateTime       @default(now())
+  borrowRecords BorrowRecord[]
+}
+
+model Book {
+  id               Int            @id @default(autoincrement())
+  isbn             String         @unique
+  title            String
+  author           String
+  category         String
+  total_copies     Int            @default(1)
+  available_copies Int            @default(1)
+  borrowRecords    BorrowRecord[]
+}
+
+model BorrowRecord {
+  id          Int       @id @default(autoincrement())
+  user_id     Int
+  book_id     Int
+  borrow_date DateTime  @default(now())
+  due_date    DateTime
+  return_date DateTime?
+  status      String    @default("BORROWED") // "BORROWED", "RETURNED", "OVERDUE"
+  fine_amount Float     @default(0)
+
+  user User @relation(fields: [user_id], references: [id])
+  book Book @relation(fields: [book_id], references: [id])
+}
